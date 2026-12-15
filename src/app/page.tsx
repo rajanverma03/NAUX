@@ -1,69 +1,226 @@
-import Image from "next/image";
+import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ARTISTS } from "@/data/artists";
+import { BRAND_CONFIG } from "@/config/brand";
+import { getAllCollectionsWithCounts } from "@/services/catalog";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { BuildYourSet } from "@/components/home/BuildYourSet";
+import { MobileHomeClient } from "@/components/home/MobileHomeClient";
 
-export default function Home() {
+export default function HomePage() {
+  const allCollections = getAllCollectionsWithCounts();
+  const hindiCollections = getAllCollectionsWithCounts("hindi").slice(0, 6);
+  const bhojpuriCollections = getAllCollectionsWithCounts("bhojpuri").slice(0, 6);
+  const hindiArtists = ARTISTS.filter((a) => a.language === "hindi");
+  const bhojpuriArtists = ARTISTS.filter((a) => a.language === "bhojpuri");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+      <SiteHeader />
+
+      <main>
+        {/* Hero Section */}
+        <section className="mx-auto max-w-6xl px-6 pb-12 pt-12 md:px-10 md:pt-20">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full border border-[var(--text-primary)] bg-[var(--text-primary)] px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-white">
+              HINDI
+            </span>
+            <span className="rounded-full border border-[var(--text-primary)] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[var(--text-primary)]">
+              BHOJPURI
+            </span>
+            <span className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+              · {BRAND_CONFIG.tagline}
+            </span>
+          </div>
+
+          <h1 className="mt-6 font-display text-[52px] uppercase leading-[0.88] tracking-wide text-[var(--text-primary)] sm:text-[72px] md:text-[clamp(72px,9vw,124px)]">
+            {BRAND_CONFIG.heroHeading}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)] md:text-2xl">
+            {BRAND_CONFIG.heroSubheading}
           </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              href="#build-your-set"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-8 py-4 font-display text-xl uppercase tracking-wide text-white transition hover:opacity-90 md:text-2xl"
+            >
+              BUILD YOUR SET →
+            </Link>
+            <Link
+              href="/songs"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--text-primary)] bg-white px-8 py-4 font-display text-xl uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[var(--text-primary)] hover:text-white md:text-2xl"
+            >
+              EXPLORE SONGS
+            </Link>
+          </div>
+        </section>
+
+        {/* Mobile-First Card Grid (design 1.png + design 2.png) */}
+        <MobileHomeClient collections={allCollections} />
+
+        {/* Interactive Build Your Set */}
+        <div className="border-t border-[var(--border-default)]">
+          <BuildYourSet />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* Featured Hindi Collections */}
+        <section className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-6 py-14 md:px-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-display text-sm uppercase tracking-widest text-lime">
+                  CURATED FOR YOU
+                </p>
+                <h2 className="mt-1 font-display text-4xl uppercase leading-none md:text-5xl">
+                  HINDI COLLECTIONS
+                </h2>
+              </div>
+              <Link
+                href="/songs?lang=hindi"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-lime hover:underline"
+              >
+                View all Hindi <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {hindiCollections.map((col) => (
+                <Link
+                  key={col.id}
+                  href={`/songs/${col.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border-default)] bg-white p-5 transition hover:border-[var(--text-primary)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                        Hindi
+                      </span>
+                      {col.badge && (
+                        <span className="rounded-full bg-[var(--text-primary)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                          {col.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl uppercase leading-tight text-[var(--text-primary)]">
+                      {col.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{col.description}</p>
+                  </div>
+                  <p className="mt-4 text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    {col.songCount} {col.songCount === 1 ? "song" : "songs"} →
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Bhojpuri Collections */}
+        <section className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-6 py-14 md:px-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-display text-sm uppercase tracking-widest text-lime">
+                  PURE DESI ENERGY
+                </p>
+                <h2 className="mt-1 font-display text-4xl uppercase leading-none md:text-5xl">
+                  BHOJPURI COLLECTIONS
+                </h2>
+              </div>
+              <Link
+                href="/songs?lang=bhojpuri"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-lime hover:underline"
+              >
+                View all Bhojpuri <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {bhojpuriCollections.map((col) => (
+                <Link
+                  key={col.id}
+                  href={`/songs/${col.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border-default)] bg-white p-5 transition hover:border-[var(--text-primary)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                        Bhojpuri
+                      </span>
+                      {col.badge && (
+                        <span className="rounded-full bg-[var(--text-primary)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                          {col.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl uppercase leading-tight text-[var(--text-primary)]">
+                      {col.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{col.description}</p>
+                  </div>
+                  <p className="mt-4 text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    {col.songCount} {col.songCount === 1 ? "song" : "songs"} →
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Artists */}
+        <section className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-6 py-14 md:px-10">
+            <p className="font-display text-sm uppercase tracking-widest text-lime">
+              ARTIST DISCOVERY
+            </p>
+            <h2 className="mt-1 font-display text-4xl uppercase leading-none md:text-5xl">
+              FEATURED ARTISTS
+            </h2>
+
+            <div className="mt-8 space-y-8">
+              <div>
+                <h3 className="font-display text-xl uppercase tracking-wider text-[var(--text-secondary)]">
+                  Hindi
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {hindiArtists.map((artist) => (
+                    <Link
+                      key={artist.id}
+                      href={`/artists/${artist.slug}`}
+                      className="rounded-full border border-[var(--text-primary)] bg-white px-5 py-2.5 font-display text-base uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[var(--text-primary)] hover:text-white"
+                    >
+                      {artist.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-display text-xl uppercase tracking-wider text-[var(--text-secondary)]">
+                  Bhojpuri
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {bhojpuriArtists.map((artist) => (
+                    <Link
+                      key={artist.id}
+                      href={`/artists/${artist.slug}`}
+                      className="rounded-full border border-[var(--text-primary)] bg-white px-5 py-2.5 font-display text-base uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[var(--text-primary)] hover:text-white"
+                    >
+                      {artist.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

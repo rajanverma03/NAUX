@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DESI AUX</string>
+    <string name="title_activity_main">DESI AUX</string>
+    <string name="package_name">com.desiaux.app</string>
+    <string name="custom_url_scheme">com.desiaux.app</string>
+</resources>
